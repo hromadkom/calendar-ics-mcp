@@ -93,7 +93,7 @@ services:
     build:
       context: .
       dockerfile_inline: |
-        FROM rust:1.97.1-slim
+        FROM rust:1.100.1-slim
         RUN rustup component add clippy rustfmt
     working_dir: /app
     volumes:

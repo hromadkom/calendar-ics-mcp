@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Rust toolchain 1.97.1 (end of life) → 1.100.1 (`rust-toolchain.toml`,
+  the `dev` compose service image, `.tool-versions`).
+
 ## [0.3.1] - 2026-09-15
 
 ### Added
