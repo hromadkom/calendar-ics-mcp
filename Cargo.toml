@@ -8,7 +8,6 @@ rust-version = "1.85"
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/hromadkom/calendar-ics-mcp"
-homepage = "https://github.com/hromadkom/calendar-ics-mcp"
 keywords = ["mcp", "ics", "icalendar", "calendar", "outlook"]
 categories = ["command-line-utilities", "date-and-time"]
 # Distributed as a container image, not a crate. Flip this to publish on
