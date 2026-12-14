@@ -7,10 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-14
+
 ### Changed
 
 - Rust toolchain 1.97.1 (end of life) → 1.100.1 (`rust-toolchain.toml`,
-  the `dev` compose service image, `.tool-versions`).
+  the `dev` compose service image, `.tool-versions`) (#25).
+- The TLS crypto provider is now `aws-lc-rs` instead of `ring`: `ureq` 3.6.0
+  switched its `rustls` default to `aws-lc-rs`, which brings hybrid
+  post-quantum key exchange to the feed fetch (#26).
+- Dependency bumps: `ureq` 3.4.1 → 3.6.0 (TLS dependency security updates,
+  response body limits applied after decoding), `serde` 1.0.229 → 1.0.230,
+  `regex` 1.13.1 → 1.13.2, `chrono` 0.4.45 → 0.4.46, `signal-hook` 0.4.4 →
+  0.4.6 (#22, #26); `cargo-zigbuild` builder image 0.23.4 → 0.24.1 (#20),
+  `docker/login-action` 4.6.0 → 4.8.0 (#21).
+
+### Security
+
+- `serde_json` 1.0.151 → 1.0.157 (#22, #26). 1.0.157 validates that
+  `RawValue` contents are valid JSON when deserializing from a map and
+  prevents a stack overflow when deserializing nested `RawValue`s.
 
 ## [0.3.1] - 2026-09-15
 
@@ -129,7 +145,8 @@ binary idles at ~3 MB RSS and the whole image is ~4 MB.
   volumes) — no host Rust toolchain assumed; Exchange-style test fixture with
   135 tests including real-subprocess stdio and HTTP smoke tests.
 
-[Unreleased]: https://github.com/hromadkom/calendar-ics-mcp/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/hromadkom/calendar-ics-mcp/compare/0.3.2...HEAD
+[0.3.2]: https://github.com/hromadkom/calendar-ics-mcp/releases/tag/0.3.2
 [0.3.1]: https://github.com/hromadkom/calendar-ics-mcp/releases/tag/v0.3.1
 [0.3.0]: https://github.com/hromadkom/calendar-ics-mcp/releases/tag/v0.3.0
 [0.2.0]: https://github.com/hromadkom/calendar-ics-mcp/releases/tag/v0.2.0
