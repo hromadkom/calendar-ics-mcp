@@ -103,7 +103,7 @@ Publishing is GitHub-Actions-only; there are no release scripts in the repo.
 Bump `version` in Cargo.toml, refresh Cargo.lock (`docker compose run --rm dev
 cargo check`), move `[Unreleased]` under the new version in `CHANGELOG.md`
 (Keep a Changelog format), commit, then create a GitHub Release tagged
-`vX.Y.Z`. `.github/workflows/release.yml` refuses to publish if the tag and
+`X.Y.Z` (no `v` prefix). `.github/workflows/release.yml` refuses to publish if the tag and
 Cargo.toml disagree or the hermetic gate fails, then pushes
 `docker.io/hromadkom/calendar-ics-mcp:{latest,<sha>,<version>}` for
 linux/amd64+arm64. No QEMU: the builder stage is pinned to `$BUILDPLATFORM`
