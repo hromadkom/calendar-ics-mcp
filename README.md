@@ -325,7 +325,7 @@ Releases are driven by GitHub Releases — there is nothing to run locally:
 1. Bump `version` in `Cargo.toml`, refresh `Cargo.lock`
    (`docker compose run --rm dev cargo check`), and move the `[Unreleased]`
    entries in [CHANGELOG.md](CHANGELOG.md) under the new version. Commit.
-2. Create a GitHub Release with tag `vX.Y.Z`.
+2. Create a GitHub Release with tag `X.Y.Z` (no `v` prefix, e.g. `0.3.2`).
 
 [`.github/workflows/release.yml`](.github/workflows/release.yml) then verifies
 the tag matches `Cargo.toml`, runs the hermetic gate (fmt + clippy + the full
