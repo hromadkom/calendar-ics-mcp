@@ -10,7 +10,7 @@ small JSON tools an AI assistant can actually use — "what's on my calendar
 today?", answered from the real feed with recurrence, overrides, timezones, and
 DST handled correctly.
 
-Written in Rust for a minimal footprint: the whole image is ~4 MB (`FROM
+Written in Rust for a minimal footprint: the whole image is ~5 MB (`FROM
 scratch`, musl-static, no async runtime) and the server idles at ~3 MB RSS.
 
 ## Why this exists
