@@ -10,7 +10,8 @@ Reviewers read this first, and agents read it before they push. It adds project 
 - Weakened or skipped tests, or edits to the frozen fixture `tests/fixtures/feed.ics` (and real calendar data must never go into it).
 - Examples from this project:
   - `ICS_URL` or `HTTP_BEARER_TOKEN` reaching logs, error messages, tool output, the image or command lines (for example by `Display`ing a ureq error).
-  - Anything other than JSON-RPC written to stdout (`println!`, `eprintln!`), a panic across the tool boundary, or a domain error returned as a JSON-RPC error instead of `{ isError: true }`.
+  - Anything other than JSON-RPC written to stdout (`println!`, `print!`), a panic across the tool boundary, or a domain error returned as a JSON-RPC error instead of `{ isError: true }`.
+  - `eprintln!` anywhere: it panics when stderr is closed. Diagnostics go to stderr only through `src/logger.rs`.
   - Results that depend on the host timezone (`chrono::Local`, `±86_400_000` day arithmetic). The suite must pass under `TZ=Pacific/Kiritimati`.
   - Release and version references that don't match reality:
     - the Cargo.toml version differs from the release tag
@@ -45,7 +46,7 @@ Reviewers read this first, and agents read it before they push. It adds project 
 - Size and memory are the point of this project. When a change can grow them (a new TLS backend or crypto provider), compare image size, binary size, cold build time and RSS with main.
 - Releases:
   - The tag `X.Y.Z` matches Cargo.toml.
-  - CHANGELOG link references point to tags that exist.
+  - CHANGELOG link references resolve: to the tag of the version, or to a commit for a version that was never tagged (0.3.0 and 0.2.0).
   - README image pins exist on Docker Hub.
 - Things Dependabot can't see:
   - the `dev` compose `rust:<version>-slim` image (keep it in sync with `rust-toolchain.toml`)

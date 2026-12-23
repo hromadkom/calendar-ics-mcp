@@ -211,4 +211,4 @@ real `ICS_URL` exported via `read -rs ICS_URL && export ICS_URL`, call
 
 ## Things agents get wrong
 
-- Version references that do not exist: link CHANGELOG entries only to existing tags (`X.Y.Z`, no `v`), and check that every image tag pinned in README exists on Docker Hub.
+- Version references that do not exist: link a CHANGELOG entry to its existing tag (`X.Y.Z`, no `v`), or to a commit if that version was never tagged (as 0.3.0 and 0.2.0), and check that every image tag pinned in README exists on Docker Hub.
