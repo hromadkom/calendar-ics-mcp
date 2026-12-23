@@ -208,3 +208,7 @@ of the old `tests/helpers.ts`.
 Manual acceptance (after changes to expansion logic): run the image with the
 real `ICS_URL` exported via `read -rs ICS_URL && export ICS_URL`, call
 `feed_info`, then diff `get_events` for 2–3 known days against Outlook web.
+
+## Things agents get wrong
+
+- Version references that do not exist: link a CHANGELOG entry to its existing tag (`X.Y.Z`, no `v`), or to a commit if that version was never tagged (as 0.3.0 and 0.2.0), and check that every image tag pinned in README exists on Docker Hub.
