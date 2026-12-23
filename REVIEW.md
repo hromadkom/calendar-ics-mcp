@@ -11,7 +11,7 @@ Reviewers read this first, and agents read it before they push. It adds project 
 - Examples from this project:
   - `ICS_URL` or `HTTP_BEARER_TOKEN` reaching logs, error messages, tool output, the image or command lines (for example by `Display`ing a ureq error).
   - Anything other than JSON-RPC written to stdout (`println!`, `print!`), a panic across the tool boundary, or a domain error returned as a JSON-RPC error instead of `{ isError: true }`.
-  - `eprintln!` anywhere: it panics when stderr is closed. Diagnostics go to stderr only through `src/logger.rs`.
+  - `eprintln!` anywhere except the `--health` probe in `src/main.rs`: it panics when stderr is closed. Diagnostics go to stderr only through `src/logger.rs`.
   - Results that depend on the host timezone (`chrono::Local`, `±86_400_000` day arithmetic). The suite must pass under `TZ=Pacific/Kiritimati`.
   - Release and version references that don't match reality:
     - the Cargo.toml version differs from the release tag
