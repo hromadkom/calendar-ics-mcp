@@ -26,7 +26,7 @@ Reviewers read this first, and agents read it before they push. It adds project 
 - Crates that get compiled but aren't used (for example foldhash pulled in by a serde_json feature).
 - Whether an action's committed `dist/` bundle matches its source.
 - Supply-chain changes the owner already accepted: aws-lc-rs and aws-lc-sys replacing ring, with its C build script, after measurement (2026-12-14). Pinning `AWS_LC_SYS_USE_SYSTEM=0` is optional.
-- The owner's own merged PRs. Review them only when he asks.
+- The owner's own merged PRs. Review them only when the owner asks.
 
 ## Project-specific checks
 
